@@ -11,46 +11,41 @@ public class Operacion {
     // Constructor
     public Operacion(int id, String tipo, double monto, String estado) {
 
-        // TODO: Inicializar los atributos
+        this.id = id;
+        this.tipo = tipo;
+        this.monto = monto;
+        this.estado = estado;
 
     }
 
     // Obtener identificador
     public int getId() {
-
-        // TODO: Devolver identificador
-
-        return 0;
+        return id;
     }
 
     // Obtener tipo de operacion
     public String getTipo() {
 
-        // TODO: Devolver tipo
-
-        return null;
+        return tipo;
     }
 
     // Obtener monto
     public double getMonto() {
 
-        // TODO: Devolver monto
-
-        return 0;
+        return monto;
     }
 
     // Obtener estado
     public String getEstado() {
 
-        // TODO: Devolver estado
 
-        return null;
+        return estado;
     }
 
     // Modificar estado
     public void setEstado(String estado) {
 
-        // TODO: Actualizar estado
+       this.estado = estado;
 
     }
 
@@ -58,8 +53,10 @@ public class Operacion {
     @Override
     public String toString() {
 
-        // TODO: Devolver los datos de la operacion
+        return "ID: " + id
+                + " | Tipo: " + tipo
+                + " | Monto: $" + monto
+                + " | Estado: " + estado;
 
-        return "";
     }
 }
