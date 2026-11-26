@@ -27,19 +27,76 @@ public class SimuladorBancario {
     // Registrar una nueva operacion
     public void registrarOperacion(String tipo, double monto) {
 
-        // TODO: Crear la operacion y agregarla
         // a la cola de pendientes y al historial
+
+        if (!Double.isFinite(monto) || monto <= 0) {
+            System.out.println("Monto no valido.");
+            return;
+        }
+
+        Operacion operacion = new Operacion(siguienteId, tipo, monto, "Pendiente");
+
+        siguienteId++;
+
+        pendientes.offer(operacion);
+        historial.add(operacion);
+
+        System.out.println("Operacion registrada correctamente.");
+        System.out.println(operacion);
+
 
     }
 
 
     // Procesar la siguiente operacion pendiente
     public void procesarSiguiente() {
-
-        // TODO: Extraer la siguiente operacion
         // Comprobar si puede realizarse
         // Actualizar saldo y estado
         // Guardar en la pila si fue procesada correctamente
+
+        if (pendientes.isEmpty()) {
+            System.out.println("No hay operaciones pendientes.");
+            return;
+        }
+
+        Operacion operacion = pendientes.poll();
+
+        if (operacion.getTipo().equals("Deposito")) {
+
+            saldo += operacion.getMonto();
+            operacion.setEstado("Procesada");
+            procesadas.push(operacion);
+
+            System.out.println("Deposito realizado correctamente.");
+
+        } else if (operacion.getTipo().equals("Retiro")) {
+
+            if (saldo >= operacion.getMonto()) {
+
+                saldo -= operacion.getMonto();
+                operacion.setEstado("Procesada");
+                procesadas.push(operacion);
+
+                System.out.println("Retiro realizado correctamente.");
+
+            } else {
+
+                operacion.setEstado("Rechazada");
+
+                System.out.println("Retiro rechazado: saldo insuficiente.");
+            }
+
+        } else {
+
+            operacion.setEstado("Rechazada");
+
+            System.out.println("Tipo de operacion no valido.");
+        }
+
+        System.out.println(operacion);
+        System.out.println("Saldo actual: $" + saldo);
+
+
 
     }
 
@@ -47,7 +104,17 @@ public class SimuladorBancario {
     // Mostrar operaciones pendientes
     public void mostrarPendientes() {
 
-        // TODO: Recorrer e imprimir la cola
+
+        if (pendientes.isEmpty()) {
+            System.out.println("No hay operaciones pendientes.");
+            return;
+        }
+
+        System.out.println("\n--- OPERACIONES PENDIENTES ---");
+
+        for (Operacion operacion : pendientes) {
+            System.out.println(operacion);
+        }
 
     }
 
@@ -55,15 +122,23 @@ public class SimuladorBancario {
     // Mostrar historial completo
     public void mostrarHistorial() {
 
-        // TODO: Recorrer e imprimir la lista
+        if (historial.isEmpty()) {
+            System.out.println("El historial esta vacio.");
+            return;
+        }
+
+        System.out.println("\n--- HISTORIAL COMPLETO ---");
+
+        for (Operacion operacion : historial) {
+            System.out.println(operacion);
+        }
+
 
     }
 
 
     // Consultar saldo
     public double consultarSaldo() {
-
-        // TODO: Devolver el saldo actual
 
         return saldo;
     }
@@ -72,9 +147,32 @@ public class SimuladorBancario {
     // Deshacer la ultima operacion procesada correctamente
     public void deshacerUltima() {
 
-        // TODO: Extraer la ultima operacion de la pila
+
         // Revertir su efecto en el saldo
         // Cambiar su estado a deshecha
 
+        if (procesadas.isEmpty()) {
+            System.out.println("No hay operaciones para deshacer.");
+            return;
+        }
+
+        Operacion operacion = procesadas.pop();
+
+        if (operacion.getTipo().equals("Deposito")) {
+
+            saldo -= operacion.getMonto();
+
+        } else if (operacion.getTipo().equals("Retiro")) {
+
+            saldo += operacion.getMonto();
+        }
+
+        operacion.setEstado("Deshecha");
+
+        System.out.println("Operacion deshecha correctamente.");
+        System.out.println(operacion);
+        System.out.println("Saldo actual: $" + saldo);
     }
+
+
 }
